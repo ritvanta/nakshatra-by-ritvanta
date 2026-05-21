@@ -1,0 +1,290 @@
+/* ============================================================
+   Landing Page Styles
+   ============================================================ */
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 0 100px;
+  position: relative;
+}
+
+.hero-sparkle {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--gold-dim);
+  letter-spacing: 6px;
+  margin-bottom: 28px;
+  animation: hero-fade-up 1s ease 0.1s both;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 86px);
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 8px;
+  line-height: 1.05;
+  margin-bottom: 6px;
+  animation: hero-fade-up 1s ease 0.2s both;
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(12px, 2vw, 15px);
+  color: var(--gold-dim);
+  letter-spacing: 8px;
+  margin-bottom: 32px;
+  animation: hero-fade-up 1s ease 0.3s both;
+}
+
+.hero-tagline {
+  font-family: var(--font-alt);
+  font-size: clamp(18px, 3vw, 24px);
+  font-style: italic;
+  color: var(--text-dim);
+  max-width: 520px;
+  line-height: 1.6;
+  margin-bottom: 52px;
+  animation: hero-fade-up 1s ease 0.4s both;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  animation: hero-fade-up 1s ease 0.55s both;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: hero-fade-up 1s ease 0.8s both;
+}
+
+.hero-scroll-hint span {
+  font-family: var(--font-display);
+  font-size: 9px;
+  color: rgba(201,169,110,0.3);
+  letter-spacing: 3px;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(201,169,110,0.3), transparent);
+  animation: scroll-line 2s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+  0%, 100% { transform: scaleY(1); opacity: 0.5; }
+  50%       { transform: scaleY(0.6); opacity: 1; }
+}
+
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Mandala ────────────────────────────────────────────────── */
+.mandala-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  pointer-events: none;
+  z-index: -1;
+  animation: mandala-spin 80s linear infinite;
+  opacity: 0.06;
+}
+
+@keyframes mandala-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── Features ───────────────────────────────────────────────── */
+.features {
+  padding: 80px 0;
+  border-top: 1px solid rgba(201,169,110,0.08);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  padding: 32px 28px;
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  background: var(--gold-faint);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.feature-card:hover {
+  border-color: rgba(201,169,110,0.4);
+  transform: translateY(-4px);
+}
+
+.feature-symbol {
+  font-family: var(--font-body);
+  font-size: 32px;
+  color: rgba(201,169,110,0.35);
+  margin-bottom: 18px;
+  line-height: 1;
+}
+
+.feature-name {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 2.5px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.feature-desc {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-dim);
+}
+
+/* ── Social Proof ───────────────────────────────────────────── */
+.social-proof {
+  padding: 60px 0;
+  border-top: 1px solid rgba(201,169,110,0.08);
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+}
+
+.proof-stat {
+  text-align: center;
+}
+
+.proof-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.proof-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--gold-dim);
+  font-style: italic;
+}
+
+/* ── How It Works ───────────────────────────────────────────── */
+.how-it-works {
+  padding: 80px 0;
+  border-top: 1px solid rgba(201,169,110,0.08);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,169,110,0.3), transparent);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.step-num {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-border);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--gold);
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.step-desc {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ── CTA Banner ─────────────────────────────────────────────── */
+.cta-banner {
+  padding: 80px 0 100px;
+  border-top: 1px solid rgba(201,169,110,0.08);
+  text-align: center;
+}
+
+.cta-banner-om {
+  font-family: var(--font-body);
+  font-size: 42px;
+  color: rgba(201,169,110,0.15);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.cta-banner-title {
+  font-family: var(--font-alt);
+  font-size: clamp(24px, 4vw, 36px);
+  font-style: italic;
+  color: rgba(201,169,110,0.7);
+  max-width: 560px;
+  margin: 0 auto 36px;
+  line-height: 1.5;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .steps-grid    { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .steps-grid::before { display: none; }
+  .social-proof  { gap: 40px; flex-wrap: wrap; }
+  .hero-cta-group { flex-direction: column; }
+}
