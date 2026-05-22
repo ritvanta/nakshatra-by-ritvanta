@@ -13,14 +13,21 @@
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .reading-header-sparkle {
   font-family: var(--font-display);
   font-size: 13px;
-  color: var(--gold-dim);
+  color: var(--text-secondary);
   letter-spacing: 6px;
   margin-bottom: 14px;
 }
@@ -71,9 +78,8 @@
 
 .reading-disclaimer {
   font-family: var(--font-body);
-  font-size: 12px;
-  font-style: italic;
-  color: rgba(201,169,110,0.28);
+  font-size: 14px;
+  color: var(--text-secondary);
   text-align: center;
   margin-top: 16px;
   line-height: 1.5;
@@ -87,19 +93,67 @@
   list-style: none;
 }
 
-/* ── Date input ─────────────────────────────────────────────── */
-input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.7) sepia(1) saturate(0.5) hue-rotate(10deg);
-  cursor: pointer;
-  opacity: 0.6;
+/* ── Custom DOB selector ────────────────────────────────────── */
+.dob-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: rgba(201, 169, 110, 0.04);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  gap: 2px;
+  transition: border-color var(--transition), background var(--transition);
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator:hover {
-  opacity: 1;
+.dob-row:focus-within {
+  border-color: var(--gold);
+  background: rgba(201, 169, 110, 0.07);
+}
+
+.dob-row.error {
+  border-color: var(--error);
+}
+
+.dob-select {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  padding: 13px 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  text-align: center;
+}
+
+.dob-select--year {
+  flex: 1.6;
+}
+
+.dob-select option {
+  background: #0D0820;
+  color: var(--text);
+}
+
+.dob-sep {
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 16px;
+  user-select: none;
+  flex-shrink: 0;
 }
 
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 600px) {
-  .reading-card-inner { padding: 28px 20px; }
-  .form-row { grid-template-columns: 1fr; }
+  .reading-card-inner {
+    padding: 28px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
 }

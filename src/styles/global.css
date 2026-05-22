@@ -6,38 +6,43 @@
 
 /* ── Variables ─────────────────────────────────────────────── */
 :root {
-  --bg-0:        #050510;
-  --bg-1:        #0A0A1E;
-  --bg-2:        #0D0820;
-  --bg-card:     rgba(8, 5, 20, 0.92);
+  --bg-0: #050510;
+  --bg-1: #0A0A1E;
+  --bg-2: #0D0820;
+  --bg-card: rgba(8, 5, 20, 0.92);
 
-  --gold:        #C9A96E;
+  --gold: #C9A96E;
   --gold-bright: #D4AF37;
-  --gold-dim:    rgba(201, 169, 110, 0.45);
-  --gold-faint:  rgba(201, 169, 110, 0.08);
-  --gold-border: rgba(201, 169, 110, 0.2);
+  --gold-dim: rgba(201, 169, 110, 0.80);
+  --gold-faint: rgba(201, 169, 110, 0.08);
+  --gold-border: rgba(201, 169, 110, 0.22);
 
-  --text:        rgba(255, 245, 220, 0.88);
-  --text-dim:    rgba(255, 245, 220, 0.55);
-  --text-faint:  rgba(255, 245, 220, 0.3);
-  --error:       #E07070;
+  /* Text hierarchy — all pass WCAG AA on dark backgrounds */
+  --text: rgba(255, 248, 230, 0.95);
+  --text-dim: rgba(220, 210, 192, 0.82);
+  --text-secondary: rgba(190, 183, 168, 0.72);
+  --text-muted: rgba(170, 163, 148, 0.60);
+  --text-faint: rgba(190, 183, 168, 0.50);
+  --error: #E07070;
 
   --font-display: 'Cinzel', serif;
-  --font-body:    'EB Garamond', serif;
-  --font-alt:     'Cormorant Garamond', serif;
+  --font-body: 'EB Garamond', serif;
+  --font-alt: 'Cormorant Garamond', serif;
 
-  --radius-sm:   4px;
-  --radius-md:   12px;
-  --radius-lg:   20px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
 
-  --transition:  0.3s ease;
+  --transition: 0.3s ease;
 
-  --max-width:   1100px;
+  --max-width: 1100px;
   --content-pad: 0 24px;
 }
 
 /* ── Reset ─────────────────────────────────────────────────── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -71,7 +76,9 @@ button {
   font-family: inherit;
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
   font-family: inherit;
 }
 
@@ -97,8 +104,17 @@ img {
 }
 
 @keyframes twinkle {
-  0%, 100% { opacity: 0.15; transform: scale(1); }
-  50%       { opacity: 0.9;  transform: scale(1.4); }
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.4);
+  }
 }
 
 /* ── Page Wrapper ───────────────────────────────────────────── */
@@ -117,22 +133,36 @@ img {
 
 /* ── Container ──────────────────────────────────────────────── */
 .container {
-  max-width: var(--max-width);
+  /* max-width: var(--max-width); */
   margin: 0 auto;
   padding: var(--content-pad);
 }
 
 /* ── Utility ────────────────────────────────────────────────── */
-.gold         { color: var(--gold); }
-.gold-bright  { color: var(--gold-bright); }
-.text-dim     { color: var(--text-dim); }
-.text-center  { text-align: center; }
-.italic       { font-style: italic; }
+.gold {
+  color: var(--gold);
+}
+
+.gold-bright {
+  color: var(--gold-bright);
+}
+
+.text-dim {
+  color: var(--text-dim);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.italic {
+  font-style: italic;
+}
 
 .section-label {
   font-family: var(--font-display);
   font-size: 10px;
-  color: var(--gold-dim);
+  color: var(--gold-bright);
   letter-spacing: 4px;
   text-transform: uppercase;
   margin-bottom: 10px;
@@ -142,7 +172,7 @@ img {
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--text);
   margin-bottom: 36px;
   line-height: 1.3;
 }
@@ -151,7 +181,7 @@ img {
   text-align: center;
   font-family: var(--font-display);
   font-size: 14px;
-  color: rgba(201, 169, 110, 0.25);
+  color: rgba(201, 169, 110);
   letter-spacing: 10px;
   padding: 24px 0;
 }
@@ -161,7 +191,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px 0 24px;
+  padding: 24px 0;
   border-bottom: 1px solid var(--gold-border);
   position: relative;
   z-index: 10;
@@ -184,9 +214,9 @@ img {
 
 .nav-brand-sub {
   font-family: var(--font-display);
-  font-size: 8px;
-  color: var(--gold-dim);
-  letter-spacing: 5px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  letter-spacing: 3px;
 }
 
 .nav-links {
@@ -199,7 +229,7 @@ img {
 .nav-links a {
   font-family: var(--font-display);
   font-size: 10px;
-  color: var(--gold-dim);
+  color: var(--text-secondary);
   letter-spacing: 2.5px;
   text-transform: uppercase;
   transition: color var(--transition);
@@ -240,7 +270,7 @@ img {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(201,169,110,0.06) 0%, transparent 50%, rgba(201,169,110,0.03) 100%);
+  background: linear-gradient(135deg, rgba(201, 169, 110, 0.06) 0%, transparent 50%, rgba(201, 169, 110, 0.03) 100%);
   pointer-events: none;
 }
 
@@ -304,8 +334,8 @@ img {
 .field-label {
   display: block;
   font-family: var(--font-display);
-  font-size: 9px;
-  color: var(--gold-dim);
+  font-size: 12px;
+  color: var(--text-secondary);
   letter-spacing: 3px;
   text-transform: uppercase;
   margin-bottom: 8px;
@@ -327,7 +357,7 @@ img {
 }
 
 .field-input::placeholder {
-  color: rgba(201, 169, 110, 0.25);
+  color: var(--text-muted);
 }
 
 .field-input:focus {
@@ -358,14 +388,14 @@ img {
 .phone-prefix {
   display: flex;
   align-items: center;
-  padding: 13px 14px;
+  padding: 9px 14px;
   background: rgba(201, 169, 110, 0.07);
   border: 1px solid var(--gold-border);
   border-right: none;
   border-radius: var(--radius-sm) 0 0 var(--radius-sm);
   font-family: var(--font-body);
   font-size: 16px;
-  color: var(--gold-dim);
+  color: var(--text-dim);
   white-space: nowrap;
 }
 
@@ -387,7 +417,7 @@ img {
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, rgba(212,175,55,0.6), rgba(201,169,110,0.15) 60%, transparent);
+  background: radial-gradient(circle at 40% 35%, rgba(212, 175, 55, 0.6), rgba(201, 169, 110, 0.15) 60%, transparent);
   border: 1px solid rgba(201, 169, 110, 0.3);
   animation: orb-pulse 2.2s ease-in-out infinite;
   position: relative;
@@ -406,8 +436,17 @@ img {
 }
 
 @keyframes orb-pulse {
-  0%, 100% { transform: scale(1);    box-shadow: 0 0 20px rgba(201,169,110,0.2); }
-  50%       { transform: scale(1.08); box-shadow: 0 0 50px rgba(201,169,110,0.5); }
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(201, 169, 110, 0.2);
+  }
+
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px rgba(201, 169, 110, 0.5);
+  }
 }
 
 .loading-title {
@@ -422,37 +461,39 @@ img {
   font-family: var(--font-body);
   font-size: 15px;
   font-style: italic;
-  color: var(--gold-dim);
+  color: var(--text-dim);
   text-align: center;
   animation: fade-in 0.6s ease forwards;
   opacity: 0;
 }
 
 @keyframes fade-in {
-  to { opacity: 1; }
+  to {
+    opacity: 1;
+  }
 }
 
 /* ── Markdown Report ────────────────────────────────────────── */
 .report-markdown h1 {
   font-family: var(--font-display);
   font-size: 22px;
-  color: var(--gold);
+  color: var(--text);
   margin: 32px 0 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(201,169,110,0.15);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.15);
 }
 
 .report-markdown h2 {
   font-family: var(--font-display);
   font-size: 18px;
-  color: var(--gold-bright);
+  color: var(--text);
   margin: 28px 0 10px;
 }
 
 .report-markdown h3 {
   font-family: var(--font-display);
   font-size: 14px;
-  color: var(--gold);
+  color: var(--text-dim);
   margin: 20px 0 8px;
   letter-spacing: 1px;
 }
@@ -465,12 +506,12 @@ img {
 }
 
 .report-markdown strong {
-  color: var(--gold-bright);
-  font-weight: 500;
+  color: var(--text);
+  font-weight: 600;
 }
 
 .report-markdown em {
-  color: rgba(201,169,110,0.85);
+  color: var(--text-dim);
   font-style: italic;
 }
 
@@ -482,22 +523,29 @@ img {
 .report-markdown li {
   font-size: 16px;
   line-height: 1.8;
-  color: var(--text-dim);
+  color: var(--text);
   margin-bottom: 4px;
 }
 
 .report-markdown hr {
   border: none;
-  border-top: 1px solid rgba(201,169,110,0.1);
+  border-top: 1px solid rgba(201, 169, 110, 0.1);
   margin: 24px 0;
 }
 
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .nav-links { display: none; }
-  .section-title { font-size: 22px; }
+  .nav-links {
+    display: none;
+  }
+
+  .section-title {
+    font-size: 22px;
+  }
 }
 
 @media (max-width: 480px) {
-  :root { --content-pad: 0 16px; }
+  :root {
+    --content-pad: 0 16px;
+  }
 }

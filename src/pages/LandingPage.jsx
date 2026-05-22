@@ -158,14 +158,9 @@ export default function LandingPage() {
             <Link to="/reading" className="btn-primary">
               Reveal My Cosmic Blueprint &nbsp;✦
             </Link>
-            <Link to="/about" className="btn-outline">
+            {/* <Link to="/about" className="btn-outline">
               Meet the Guide
-            </Link>
-          </div>
-
-          <div className="hero-scroll-hint" aria-hidden="true">
-            <span>SCROLL</span>
-            <div className="hero-scroll-line" />
+            </Link> */}
           </div>
         </section>
 

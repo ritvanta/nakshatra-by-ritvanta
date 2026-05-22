@@ -63,7 +63,7 @@ const loadingMessages = [
 
 export default function ReadingPage() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: "", dob: "", email: "", phone: "" });
+  const [form, setForm] = useState({ name: "", dobDay: "", dobMonth: "", dobYear: "", email: "", phone: "" });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [loadingMsg, setLoadingMsg] = useState(0);
@@ -81,7 +81,7 @@ export default function ReadingPage() {
   const validate = () => {
     const e = {};
     if (!form.name.trim()) e.name = "Your name is required";
-    if (!form.dob) e.dob = "Date of birth is required";
+    if (!form.dobDay || !form.dobMonth || !form.dobYear) e.dob = "Date of birth is required";
     if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email))
       e.email = "A valid email is required";
     if (!form.phone.trim() || form.phone.replace(/\D/g, "").length < 10)
@@ -100,7 +100,8 @@ export default function ReadingPage() {
       setLoadingMsg((m) => (m + 1) % loadingMessages.length);
     }, 2000);
 
-    const dobFormatted = new Date(form.dob).toLocaleDateString("en-IN", {
+    const dobISO = `${form.dobYear}-${String(form.dobMonth).padStart(2, "0")}-${String(form.dobDay).padStart(2, "0")}`;
+    const dobFormatted = new Date(dobISO).toLocaleDateString("en-IN", {
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -221,17 +222,34 @@ Address them by their first name throughout. Perform all numerological calculati
 
                   {/* DOB */}
                   <div className="field-group">
-                    <label className="field-label" htmlFor="dob">
+                    <label className="field-label">
                       ✦ &nbsp; Date of Birth
                     </label>
-                    <input
-                      id="dob"
-                      className={`field-input${errors.dob ? " error" : ""}`}
-                      type="date"
-                      value={form.dob}
-                      onChange={set("dob")}
-                      max={new Date().toISOString().split("T")[0]}
-                    />
+                    <div className={`dob-row${errors.dob ? " error" : ""}`}>
+                      <select className="dob-select" value={form.dobDay} onChange={set("dobDay")}>
+                        <option value="" disabled>DD</option>
+                        {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
+                          <option key={d} value={d}>{String(d).padStart(2, "0")}</option>
+                        ))}
+                      </select>
+                      <span className="dob-sep">/</span>
+                      <select className="dob-select" value={form.dobMonth} onChange={set("dobMonth")}>
+                        <option value="" disabled>MM</option>
+                        {["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map((m, i) => (
+                          <option key={i} value={i + 1}>{m}</option>
+                        ))}
+                      </select>
+                      <span className="dob-sep">/</span>
+                      <select className="dob-select dob-select--year" value={form.dobYear} onChange={set("dobYear")}>
+                        <option value="" disabled>YYYY</option>
+                        {Array.from(
+                          { length: new Date().getFullYear() - 1923 },
+                          (_, i) => new Date().getFullYear() - i
+                        ).map((y) => (
+                          <option key={y} value={y}>{y}</option>
+                        ))}
+                      </select>
+                    </div>
                     {errors.dob && (
                       <span className="field-error">{errors.dob}</span>
                     )}
